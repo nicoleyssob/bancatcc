@@ -155,7 +155,6 @@
       "id": 1,
       "alunoId": 1,
       "orientadorId": 1,
-      "coorientadorId": null,
       "periodoId": 1,
       "titulo": "Sistema Web para Gestao de Bancas Academicas",
       "resumo": "Desenvolvimento de uma aplicacao web para controle de entregas e agendamento de defesas de TCC.",
@@ -220,7 +219,6 @@
     {
       "id": 2,
       "tccId": 2,
-      "salaId": null,
       "arquivoAvaliadoId": 2,
       "dataHoraInicio": "2026-12-08T16:00:00",
       "duracaoMinutos": 60,
