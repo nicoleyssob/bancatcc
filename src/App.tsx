@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import Card from './components/Card';
 import Login from './pages/Login';
 import Salas from './pages/Salas';
+import Periodos from './pages/Periodos';
 
 const CHAVE_USUARIO = 'bancatcc_usuario';
 
@@ -75,7 +76,7 @@ export default function App() {
               <Route path="/agenda" element={<TelaTemporaria titulo="Agenda de Bancas" />} />
               <Route path="/avaliacao" element={<TelaTemporaria titulo="Avaliação da Banca" />} />
               <Route path="/salas" element={<Salas />} />
-              <Route path="/periodos" element={<TelaTemporaria titulo="Períodos Letivos" />} />
+              <Route path="/periodos" element={<Periodos />} />
               <Route path="/professores" element={<TelaTemporaria titulo="Cadastro de Professores" />} />
               <Route path="*" element={<Navigate to={rotaInicial} replace />} />
             </Routes>
