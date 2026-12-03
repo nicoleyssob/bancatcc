@@ -159,7 +159,7 @@
       "titulo": "Sistema Web para Gestao de Bancas Academicas",
       "resumo": "Desenvolvimento de uma aplicacao web para controle de entregas e agendamento de defesas de TCC.",
       "palavrasChave": "React, TypeScript, TCC, Gestao",
-      "status": "APTO_BANCA",
+      "status": "AGENDADO",
       "criadoEm": "2026-10-15T10:00:00"
     },
     {
@@ -252,6 +252,17 @@
       "linkRemoto": "https://meet.google.com/abc-defg-hij",
       "status": "SOLICITADA",
       "criadoEm": "2026-11-22T09:30:00"
+    },
+    {
+      "tccId": 1,
+      "arquivoAvaliadoId": 4,
+      "dataHoraInicio": "2026-12-05T16:30:00",
+      "duracaoMinutos": 60,
+      "modalidade": "PRESENCIAL",
+      "status": "SOLICITADA",
+      "criadoEm": "2026-12-03T18:31:03",
+      "salaId": 1,
+      "id": 3
     }
   ],
   "membrosBanca": [
@@ -303,6 +314,34 @@
       "professorId": 4,
       "papel": "AVALIADOR",
       "statusConvite": "PENDENTE"
+    },
+    {
+      "bancaId": 3,
+      "professorId": 1,
+      "papel": "PRESIDENTE",
+      "statusConvite": "ACEITO",
+      "id": 8
+    },
+    {
+      "bancaId": 3,
+      "professorId": 2,
+      "papel": "AVALIADOR",
+      "statusConvite": "PENDENTE",
+      "id": 9
+    },
+    {
+      "bancaId": 3,
+      "professorId": 3,
+      "papel": "AVALIADOR",
+      "statusConvite": "PENDENTE",
+      "id": 10
+    },
+    {
+      "bancaId": 3,
+      "professorId": 4,
+      "papel": "SUPLENTE",
+      "statusConvite": "PENDENTE",
+      "id": 11
     }
   ],
   "avaliacoes": [],
