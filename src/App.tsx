@@ -9,6 +9,7 @@ import Salas from './pages/Salas';
 import Periodos from './pages/Periodos';
 import Professores from './pages/Professores';
 import PainelAluno from './pages/PainelAluno';
+import EnvioPdf from './pages/EnvioPdf';
 
 const CHAVE_USUARIO = 'bancatcc_usuario';
 
@@ -73,7 +74,7 @@ export default function App() {
           <main className="container-fluid p-4 flex-grow-1">
             <Routes>
               <Route path="/aluno" element={<PainelAluno usuario={usuario} />} />
-              <Route path="/envio-pdf" element={<TelaTemporaria titulo="Envio e Revisão de PDF" />} />
+              <Route path="/envio-pdf" element={<EnvioPdf usuario={usuario} />} />
               <Route path="/solicitar-banca" element={<TelaTemporaria titulo="Solicitar Banca" />} />
               <Route path="/agenda" element={<TelaTemporaria titulo="Agenda de Bancas" />} />
               <Route path="/avaliacao" element={<TelaTemporaria titulo="Avaliação da Banca" />} />
