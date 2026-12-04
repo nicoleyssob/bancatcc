@@ -1,55 +1,50 @@
 # BancaTCC
 
-Aplicação web desenvolvida em React, TypeScript e Bootstrap 5, com backend simulado via JSON Server, pra gerenciamento de entregas de TCC, agendamento de bancas examinadoras e registro de avaliações.
+Projeto desenvolvido para a disciplina de Tecnologia e Construção de Software (N2). O sistema gerencia o encerramento de TCCs, incluindo cadastros básicos, envio e revisão de PDFs, agendamento de bancas com verificação de conflito de sala e lançamento de notas com cálculo automático do resultado.
 
-## Integrante
+## Integrantes
 
 - [Nicole Gomes C. Yssob]
 
-## Tecnologias utilizadas
+## Tecnologias usadas
 
-- React 19 + TypeScript (modo `strict`)
+- React e TypeScript
 - Vite
 - React Router DOM
-- Bootstrap 5 + Bootstrap Icons
-- JSON Server 0.17.4
+- Bootstrap 5 e Bootstrap Icons
+- JSON Server
 
-## Estrutura do projeto
+## Organização das pastas
 
-```text
-bancatcc/
-├── db.json              # Base de dados simulada do JSON Server
-├── package.json
-└── src/
-    ├── components/      # Componentes reutilizáveis de interface (Bootstrap 5)
-    ├── models/          # Interfaces TypeScript e regras puras de negócio
-    ├── pages/           # Telas da aplicação por fluxo e perfil
-    └── services/        # Comunicação HTTP tipada com a API REST
-```
+- `db.json`: arquivo de dados usado pelo JSON Server
+- `src/models`: interfaces TypeScript e funções de regra de negócio (cálculo de nota/resultado e verificação de conflito de sala)
+- `src/services`: comunicação com a API do JSON Server usando `fetch`
+- `src/components`: componentes reutilizáveis de interface feitos com Bootstrap
+- `src/pages`: telas do sistema divididas por fluxo e perfil
 
-## Como instalar e executar
+## Como rodar o projeto
 
-1. Instale as dependências do projeto:
+1. Instale as dependências:
 
 ```bash
 npm install
 ```
 
-2. Em um primeiro terminal, inicie a API simulada (porta `3001`):
+2. Em um terminal, inicie o JSON Server na porta 3001:
 
 ```bash
 npm run api
 ```
 
-3. Em um segundo terminal, inicie a aplicação React:
+3. Em outro terminal, inicie a aplicação React:
 
 ```bash
 npm run dev
 ```
 
-4. Acesse no navegador o endereço exibido no terminal (geralmente `http://localhost:5173`).
+4. Abra no navegador o endereço mostrado no terminal (normalmente `http://localhost:5173`).
 
-Para validar a tipagem e gerar o build de produção:
+Para conferir o TypeScript e gerar o build:
 
 ```bash
 npm run build
@@ -57,7 +52,7 @@ npm run build
 
 ## Usuários de teste
 
-Todos os usuários cadastrados inicialmente utilizam a senha **`123`**:
+Todos os acessos abaixo usam a senha `123`:
 
 | Perfil | Nome | E-mail | Senha |
 | :--- | :--- | :--- | :--- |
@@ -71,16 +66,16 @@ Todos os usuários cadastrados inicialmente utilizam a senha **`123`**:
 
 ## Requisitos implementados
 
-- **RF01** — Autenticação por e-mail e senha com redirecionamento e menu conforme o perfil (`ALUNO`, `PROFESSOR`, `COORDENADOR`).
-- **RF02** — CRUD completo de salas (nome, bloco, capacidade e projetor).
-- **RF03** — CRUD completo de períodos letivos (janela de agendamento e prazos de entrega).
-- **RF04** — CRUD completo de professores (titulação, área de atuação, vínculo interno/externo e instituição).
-- **RF05** — Painel do aluno com cadastro e edição de TCC (título, resumo, palavras-chave, orientador e coorientador opcional).
-- **RF06 / RF07** — Envio de PDF com validação obrigatória de formato (`application/pdf`) e limite máximo de 20 MB.
-- **RF08** — Histórico versionado de arquivos enviados, visível para aluno e orientador.
-- **RF09** — Aprovação e rejeição de PDFs pelo orientador, alterando automaticamente o status do TCC para `APTO_BANCA` ao aprovar um arquivo `PRE_BANCA`.
-- **RF10** — Solicitação de agendamento de banca liberada para TCCs com status `APTO_BANCA`, com escolha de membros, data/hora, modalidade e sala ou link remoto.
-- **RF11** — Bloqueio de conflito de horário na mesma sala (na solicitação e no reagendamento).
-- **RF12** — Agenda de bancas do coordenador com filtro por status e ações de confirmar, reagendar e cancelar.
-- **RF13** — Registro de nota (0 a 10), parecer e indicação de correções pelos membros da banca.
-- **RF14** — Cálculo automático da nota final (média dos membros titulares) e definição do resultado (`APROVADO`, `APROVADO_COM_RESSALVAS` ou `REPROVADO`).
+- **RF01:** Login com validação de e-mail e senha e redirecionamento por perfil (`ALUNO`, `PROFESSOR` e `COORDENADOR`).
+- **RF02:** Cadastro, edição e exclusão de salas.
+- **RF03:** Cadastro, edição e exclusão de períodos letivos com datas de agendamento e prazos.
+- **RF04:** Cadastro, edição e exclusão de professores internos e externos.
+- **RF05:** Painel do aluno com cadastro e edição dos dados do TCC.
+- **RF06 e RF07:** Envio de arquivo PDF com validação de tipo (`application/pdf`) e tamanho máximo de 20 MB.
+- **RF08:** Histórico de versões de PDFs enviados.
+- **RF09:** Aprovação e rejeição de PDFs pelo orientador, mudando o TCC para `APTO_BANCA` quando aprova uma versão `PRE_BANCA`.
+- **RF10:** Solicitação de banca para TCCs com status `APTO_BANCA`.
+- **RF11:** Verificação e bloqueio de conflito de horário na mesma sala.
+- **RF12:** Agenda de bancas do coordenador com filtro por status, confirmação, reagendamento e cancelamento.
+- **RF13:** Registro de nota (0 a 10), parecer e indicação de correções pelos membros da banca.
+- **RF14:** Cálculo automático da média dos titulares e definição do resultado (`APROVADO`, `APROVADO_COM_RESSALVAS` ou `REPROVADO`).
