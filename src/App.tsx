@@ -13,6 +13,7 @@ import SolicitarBanca from './pages/SolicitarBanca';
 import AgendaBancas from './pages/AgendaBancas';
 import AvaliacaoBanca from './pages/AvaliacaoBanca';
 import Disponibilidade from './pages/Disponibilidade';
+import AtaBanca from './pages/AtaBanca';
 
 const CHAVE_USUARIO = 'bancatcc_usuario';
 
@@ -74,6 +75,7 @@ export default function App() {
               <Route path="/agenda" element={<AgendaBancas />} />
               <Route path="/avaliacao" element={<AvaliacaoBanca usuario={usuario} />} />
               <Route path="/disponibilidade" element={<Disponibilidade usuario={usuario} />} />
+              <Route path="/ata/:bancaId" element={<AtaBanca usuario={usuario} />} />
               <Route path="/salas" element={<Salas />} />
               <Route path="/periodos" element={<Periodos />} />
               <Route path="/professores" element={<Professores />} />

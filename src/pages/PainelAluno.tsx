@@ -483,6 +483,17 @@ export default function PainelAluno({ usuario }: PainelAlunoProps) {
                     </Button>
                   )}
 
+                  {bancaDoTcc && bancaDoTcc.status === 'REALIZADA' && (
+                  <Button
+                    variant="outline-primary"
+                    size="sm"
+                    onClick={() => navigate(`/ata/${bancaDoTcc.id}`)}
+                  >
+                    <i className="bi bi-file-earmark-text me-1" />
+                    Ver ata
+                  </Button>
+                )}
+
                   {tcc.status === 'EM_ANDAMENTO' && (
                     <Button
                       variant="outline-danger"

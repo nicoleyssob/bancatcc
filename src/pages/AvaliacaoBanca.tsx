@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import type { Usuario } from '../models/Usuario';
 import type { Professor } from '../models/Professor';
 import type { Aluno } from '../models/Aluno';
@@ -77,6 +78,8 @@ function formatarDataHora(iso: string): string {
 }
 
 export default function AvaliacaoBanca({ usuario }: AvaliacaoBancaProps) {
+  const navigate = useNavigate();
+
   const [professorAtual, setProfessorAtual] = useState<Professor | null>(null);
   const [bancas, setBancas] = useState<Banca[]>([]);
   const [membros, setMembros] = useState<MembroBanca[]>([]);
@@ -92,7 +95,6 @@ export default function AvaliacaoBanca({ usuario }: AvaliacaoBancaProps) {
   const [erro, setErro] = useState<string>('');
   const [sucesso, setSucesso] = useState<string>('');
 
-  // Modal de avaliação
   const [bancaSelecionada, setBancaSelecionada] = useState<Banca | null>(null);
   const [membroSelecionado, setMembroSelecionado] = useState<MembroBanca | null>(null);
   const [avaliacaoEditandoId, setAvaliacaoEditandoId] = useState<number | null>(null);
@@ -279,7 +281,6 @@ export default function AvaliacaoBanca({ usuario }: AvaliacaoBancaProps) {
         await avaliacaoService.criar(novaAvaliacao);
       }
 
-      // Recarrega avaliações da banca para calcular o resultado se todos os titulares já avaliaram
       const avaliacoesDaBanca = await avaliacaoService.listarPorBanca(bancaSelecionada.id);
       const membrosTitulares = membros.filter(
         (m) => m.bancaId === bancaSelecionada.id && m.papel !== 'SUPLENTE'
@@ -312,7 +313,7 @@ export default function AvaliacaoBanca({ usuario }: AvaliacaoBancaProps) {
         await tccService.atualizar(bancaSelecionada.tccId, { status: resultado });
 
         setSucesso(
-          `Avaliação registrada! Todos os titulares avaliaram — Nota final: ${notaFinal.toFixed(
+          `Avaliação registrada! Todos os titulares avaliaram - Nota final: ${notaFinal.toFixed(
             2
           )} (${textoResultado[resultado]}).`
         );
@@ -412,7 +413,7 @@ export default function AvaliacaoBanca({ usuario }: AvaliacaoBancaProps) {
                     <div className="fw-medium">
                       {banca.modalidade === 'REMOTA'
                         ? 'Remota'
-                        : `${banca.modalidade} — ${nomeDaSala(banca.salaId)}`}
+                        : `${banca.modalidade} - ${nomeDaSala(banca.salaId)}`}
                     </div>
                     {banca.linkRemoto && (
                       <a href={banca.linkRemoto} target="_blank" rel="noreferrer">
@@ -552,6 +553,17 @@ export default function AvaliacaoBanca({ usuario }: AvaliacaoBancaProps) {
                     >
                       <i className="bi bi-clipboard-check me-1" />
                       {minhaAvaliacao ? 'Editar minha avaliação' : 'Lançar avaliação'}
+                    </Button>
+                  )}
+
+                  {banca.status === 'REALIZADA' && (
+                    <Button
+                      variant="outline-primary"
+                      size="sm"
+                      onClick={() => navigate(`/ata/${banca.id}`)}
+                    >
+                      <i className="bi bi-file-earmark-text me-1" />
+                      Ver ata
                     </Button>
                   )}
 

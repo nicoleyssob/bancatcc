@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   verificarConflitoSala,
   type Banca,
@@ -72,6 +73,7 @@ function formatarDataHora(iso: string): string {
 }
 
 export default function AgendaBancas() {
+  const navigate = useNavigate();
   const [bancas, setBancas] = useState<Banca[]>([]);
   const [membros, setMembros] = useState<MembroBanca[]>([]);
   const [tccs, setTccs] = useState<Tcc[]>([]);
@@ -495,8 +497,20 @@ export default function AgendaBancas() {
             data={bancasFiltradas}
             emptyMessage="Nenhuma banca encontrada para o filtro selecionado."
             renderActions={(banca) => {
-              if (banca.status === 'CANCELADA' || banca.status === 'REALIZADA') {
-                return <span className="small text-muted">Finalizada</span>;
+              if (banca.status === 'CANCELADA') {
+                return <span className="small text-muted">Cancelada</span>;
+              }
+
+              if (banca.status === 'REALIZADA') {
+                return (
+                  <Button
+                    variant="outline-primary"
+                    size="sm"
+                    onClick={() => navigate(`/ata/${banca.id}`)}
+                  >
+                    Ver ata
+                  </Button>
+                );
               }
 
               return (

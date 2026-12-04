@@ -76,3 +76,18 @@ body {
   background-color: var(--cor-verde-claro);
   border-radius: 8px;
 }
+@media print {
+  .sidebar-banca,
+  .navbar {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .ata-documento {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
