@@ -12,7 +12,12 @@ import {
   type ModalidadeBanca,
   type NovaBanca,
 } from '../models/Banca';
-import type { NovoMembroBanca } from '../models/MembroBanca';
+import type { MembroBanca, NovoMembroBanca } from '../models/MembroBanca';
+import {
+  encontrarHorariosEmComum,
+  paraMinutos,
+  type Disponibilidade,
+} from '../models/Disponibilidade';
 import { alunoService } from '../services/alunoService';
 import { tccService } from '../services/tccService';
 import { arquivoService } from '../services/arquivoService';
@@ -22,6 +27,7 @@ import { salaService } from '../services/salaService';
 import { periodoService } from '../services/periodoService';
 import { bancaService } from '../services/bancaService';
 import { membroBancaService } from '../services/membroBancaService';
+import { disponibilidadeService } from '../services/disponibilidadeService';
 import Card from '../components/Card';
 import Button from '../components/Button';
 import Input from '../components/Input';
@@ -70,6 +76,8 @@ export default function SolicitarBanca({ usuario }: SolicitarBancaProps) {
   const [salas, setSalas] = useState<Sala[]>([]);
   const [periodos, setPeriodos] = useState<PeriodoLetivo[]>([]);
   const [bancas, setBancas] = useState<Banca[]>([]);
+  const [membros, setMembros] = useState<MembroBanca[]>([]);
+  const [disponibilidades, setDisponibilidades] = useState<Disponibilidade[]>([]);
 
   const [carregando, setCarregando] = useState<boolean>(true);
   const [salvando, setSalvando] = useState<boolean>(false);
@@ -113,6 +121,8 @@ export default function SolicitarBanca({ usuario }: SolicitarBancaProps) {
         listaSalas,
         listaPeriodos,
         listaBancas,
+        listaMembros,
+        listaDisponibilidades,
       ] = await Promise.all([
         alunoService.buscarPorUsuarioId(usuario.id),
         arquivoService.listar(),
@@ -121,6 +131,8 @@ export default function SolicitarBanca({ usuario }: SolicitarBancaProps) {
         salaService.listar(),
         periodoService.listar(),
         bancaService.listar(),
+        membroBancaService.listar(),
+        disponibilidadeService.listar(),
       ]);
 
       setArquivos(listaArquivos);
@@ -129,6 +141,8 @@ export default function SolicitarBanca({ usuario }: SolicitarBancaProps) {
       setSalas(listaSalas);
       setPeriodos(listaPeriodos);
       setBancas(listaBancas);
+      setMembros(listaMembros);
+      setDisponibilidades(listaDisponibilidades);
 
       if (alunosEncontrados.length > 0) {
         const meusTccs = await tccService.listarPorAluno(alunosEncontrados[0].id);
@@ -164,15 +178,69 @@ export default function SolicitarBanca({ usuario }: SolicitarBancaProps) {
   const precisaSala = modalidade === 'PRESENCIAL' || modalidade === 'HIBRIDA';
   const precisaLink = modalidade === 'REMOTA' || modalidade === 'HIBRIDA';
 
+  const duracaoAtual = Number(duracaoMinutos) || 60;
+
   const conflitoAtual =
     precisaSala && salaId && data && hora
       ? verificarConflitoSala(
           bancas,
           Number(salaId),
           `${data}T${hora}:00`,
-          Number(duracaoMinutos) || 60
+          duracaoAtual
         )
       : undefined;
+
+  const idsTitularesSelecionados = [presidenteId, avaliador1Id, avaliador2Id]
+    .filter((id) => id !== '')
+    .map(Number);
+
+  const titularesDistintos =
+    idsTitularesSelecionados.length === 3 &&
+    new Set(idsTitularesSelecionados).size === 3;
+
+  const horariosEmComum = titularesDistintos
+    ? encontrarHorariosEmComum(
+        disponibilidades,
+        idsTitularesSelecionados,
+        duracaoAtual
+      ).filter((slot) => {
+        // Filtra fora horarios em que algum dos professores ja tem outra banca ativa
+        const inicioSlot = new Date(`${slot.data}T${slot.horaInicio}:00`).getTime();
+        const fimSlot = inicioSlot + duracaoAtual * 60 * 1000;
+
+        const algumOcupado = idsTitularesSelecionados.some((profId) => {
+          const bancasDoProf = membros
+            .filter((m) => m.professorId === profId && m.statusConvite !== 'RECUSADO')
+            .map((m) => bancas.find((b) => b.id === m.bancaId))
+            .filter((b): b is Banca => b !== undefined && b.status !== 'CANCELADA');
+
+          return bancasDoProf.some((b) => {
+            const inicioBanca = new Date(b.dataHoraInicio).getTime();
+            const fimBanca = inicioBanca + b.duracaoMinutos * 60 * 1000;
+            return inicioSlot < fimBanca && fimSlot > inicioBanca;
+          });
+        });
+
+        return !algumOcupado;
+      })
+    : [];
+
+  const todosTitularesTemCadastro =
+    titularesDistintos &&
+    idsTitularesSelecionados.every((profId) =>
+      disponibilidades.some((d) => d.professorId === profId)
+    );
+
+  const horarioEscolhidoDentroDisponibilidade =
+    !todosTitularesTemCadastro ||
+    !data ||
+    !hora ||
+    horariosEmComum.some(
+      (slot) =>
+        slot.data === data &&
+        paraMinutos(hora) >= paraMinutos(slot.horaInicio) &&
+        paraMinutos(hora) + duracaoAtual <= paraMinutos(slot.horaFim)
+    );
 
   function nomeDaSala(id?: number | null): string {
     if (!id) return '-';
@@ -395,7 +463,7 @@ export default function SolicitarBanca({ usuario }: SolicitarBancaProps) {
 
   const opcoesSalas: SelectOption[] = salas.map((s) => ({
     value: s.id,
-    label: `${s.nome} — ${s.bloco} (${s.capacidade} lugares)`,
+    label: `${s.nome} - ${s.bloco} (${s.capacidade} lugares)`,
   }));
 
   const opcoesProfessores: SelectOption[] = professores.map((prof) => {
@@ -404,7 +472,7 @@ export default function SolicitarBanca({ usuario }: SolicitarBancaProps) {
     const tipo = prof.externo ? 'Externo' : 'Interno';
     return {
       value: prof.id,
-      label: `${nome} — ${prof.areaAtuacao} (${tipo})`,
+      label: `${nome} - ${prof.areaAtuacao} (${tipo})`,
     };
   });
 
@@ -483,6 +551,96 @@ export default function SolicitarBanca({ usuario }: SolicitarBancaProps) {
                   </div>
                 )}
 
+                <h6 className="fw-semibold mb-3">Composição da banca</h6>
+
+                <div className="row">
+                  <div className="col-md-6">
+                    <Select
+                      label="Presidente (geralmente o orientador)"
+                      name="presidenteId"
+                      value={presidenteId}
+                      onChange={(e) => setPresidenteId(e.target.value)}
+                      options={opcoesProfessores}
+                      error={erroPresidente}
+                    />
+                  </div>
+                  <div className="col-md-6">
+                    <Select
+                      label="1º Avaliador titular"
+                      name="avaliador1Id"
+                      value={avaliador1Id}
+                      onChange={(e) => setAvaliador1Id(e.target.value)}
+                      options={opcoesProfessores}
+                      error={erroAvaliador1}
+                    />
+                  </div>
+                </div>
+
+                <div className="row">
+                  <div className="col-md-6">
+                    <Select
+                      label="2º Avaliador titular"
+                      name="avaliador2Id"
+                      value={avaliador2Id}
+                      onChange={(e) => setAvaliador2Id(e.target.value)}
+                      options={opcoesProfessores}
+                      error={erroAvaliador2}
+                    />
+                  </div>
+                  <div className="col-md-6">
+                    <Select
+                      label="Suplente (opcional)"
+                      name="suplenteId"
+                      value={suplenteId}
+                      onChange={(e) => setSuplenteId(e.target.value)}
+                      options={opcoesProfessores}
+                      placeholder="Nenhum"
+                      error={erroSuplente}
+                    />
+                  </div>
+                </div>
+
+                {titularesDistintos && (
+                  <div className="border rounded p-3 bg-light mb-4">
+                    <div className="fw-semibold small mb-2">
+                      <i className="bi bi-clock me-1" />
+                      Horários livres em comum dos professores titulares
+                    </div>
+
+                    {!todosTitularesTemCadastro ? (
+                      <div className="small text-muted">
+                        Nem todos os professores selecionados cadastraram disponibilidade ainda.
+                        Você pode informar data e horário manualmente abaixo.
+                      </div>
+                    ) : horariosEmComum.length === 0 ? (
+                      <div className="small text-danger">
+                        Não há horários livres em comum cadastrados para estes 3 professores
+                        com duração de {duracaoAtual} minutos.
+                      </div>
+                    ) : (
+                      <div className="d-flex flex-wrap gap-2">
+                        {horariosEmComum.map((slot, idx) => (
+                          <Button
+                            key={idx}
+                            variant="outline-primary"
+                            size="sm"
+                            onClick={() => {
+                              setData(slot.data);
+                              setHora(slot.horaInicio);
+                              setErroConflito('');
+                            }}
+                          >
+                            {formatarData(slot.data)} ({slot.horaInicio} às {slot.horaFim})
+                          </Button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <hr className="my-4" />
+                <h6 className="fw-semibold mb-3">Data, horário e local</h6>
+
                 <div className="row">
                   <div className="col-md-4">
                     <Input
@@ -524,6 +682,13 @@ export default function SolicitarBanca({ usuario }: SolicitarBancaProps) {
                     />
                   </div>
                 </div>
+
+                {!horarioEscolhidoDentroDisponibilidade && (
+                  <Alert variant="warning">
+                    O horário escolhido está fora dos horários livres em comum cadastrados pelos
+                    professores titulares.
+                  </Alert>
+                )}
 
                 <div className="row">
                   <div className="col-md-4">
@@ -582,56 +747,6 @@ export default function SolicitarBanca({ usuario }: SolicitarBancaProps) {
                       )} (${conflitoAtual!.duracaoMinutos} min).`}
                   </Alert>
                 )}
-
-                <hr className="my-4" />
-                <h6 className="fw-semibold mb-3">Composição da banca</h6>
-
-                <div className="row">
-                  <div className="col-md-6">
-                    <Select
-                      label="Presidente (geralmente o orientador)"
-                      name="presidenteId"
-                      value={presidenteId}
-                      onChange={(e) => setPresidenteId(e.target.value)}
-                      options={opcoesProfessores}
-                      error={erroPresidente}
-                    />
-                  </div>
-                  <div className="col-md-6">
-                    <Select
-                      label="1º Avaliador titular"
-                      name="avaliador1Id"
-                      value={avaliador1Id}
-                      onChange={(e) => setAvaliador1Id(e.target.value)}
-                      options={opcoesProfessores}
-                      error={erroAvaliador1}
-                    />
-                  </div>
-                </div>
-
-                <div className="row">
-                  <div className="col-md-6">
-                    <Select
-                      label="2º Avaliador titular"
-                      name="avaliador2Id"
-                      value={avaliador2Id}
-                      onChange={(e) => setAvaliador2Id(e.target.value)}
-                      options={opcoesProfessores}
-                      error={erroAvaliador2}
-                    />
-                  </div>
-                  <div className="col-md-6">
-                    <Select
-                      label="Suplente (opcional)"
-                      name="suplenteId"
-                      value={suplenteId}
-                      onChange={(e) => setSuplenteId(e.target.value)}
-                      options={opcoesProfessores}
-                      placeholder="Nenhum"
-                      error={erroSuplente}
-                    />
-                  </div>
-                </div>
 
                 <div className="d-flex justify-content-end mt-2">
                   <Button

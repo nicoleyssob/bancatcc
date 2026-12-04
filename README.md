@@ -4,7 +4,7 @@ Projeto desenvolvido para a disciplina de Tecnologia e Construção de Software 
 
 ## Integrantes
 
-- [Nicole Gomes C. Yssob]
+- Nicole Gomes C. Yssob
 
 ## Tecnologias usadas
 

@@ -20,6 +20,7 @@ const menusPorPerfil: Record<PerfilUsuario, MenuItem[]> = {
   PROFESSOR: [
     { to: '/envio-pdf', label: 'Orientandos e PDFs', icon: 'bi-people' },
     { to: '/avaliacao', label: 'Minhas bancas', icon: 'bi-clipboard-check' },
+    { to: '/disponibilidade', label: 'Disponibilidade', icon: 'bi-clock' },
   ],
   COORDENADOR: [
     { to: '/agenda', label: 'Agenda de bancas', icon: 'bi-calendar-event' },
