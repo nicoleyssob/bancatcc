@@ -3,7 +3,6 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import type { PerfilUsuario, Usuario } from './models/Usuario';
 import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
-import Card from './components/Card';
 import Login from './pages/Login';
 import Salas from './pages/Salas';
 import Periodos from './pages/Periodos';
@@ -12,6 +11,7 @@ import PainelAluno from './pages/PainelAluno';
 import EnvioPdf from './pages/EnvioPdf';
 import SolicitarBanca from './pages/SolicitarBanca';
 import AgendaBancas from './pages/AgendaBancas';
+import AvaliacaoBanca from './pages/AvaliacaoBanca';
 
 const CHAVE_USUARIO = 'bancatcc_usuario';
 
@@ -29,14 +29,6 @@ function rotaInicialPorPerfil(perfil: PerfilUsuario): string {
   if (perfil === 'ALUNO') return '/aluno';
   if (perfil === 'PROFESSOR') return '/envio-pdf';
   return '/agenda';
-}
-
-function TelaTemporaria({ titulo }: { titulo: string }) {
-  return (
-    <Card title={titulo}>
-      <p className="text-muted mb-0">Esta tela será implementada nas próximas etapas.</p>
-    </Card>
-  );
 }
 
 export default function App() {
@@ -78,7 +70,8 @@ export default function App() {
               <Route path="/aluno" element={<PainelAluno usuario={usuario} />} />
               <Route path="/envio-pdf" element={<EnvioPdf usuario={usuario} />} />
               <Route path="/solicitar-banca" element={<SolicitarBanca usuario={usuario} />} />
-              <Route path="/agenda" element={<AgendaBancas />} />              <Route path="/avaliacao" element={<TelaTemporaria titulo="Avaliação da Banca" />} />
+              <Route path="/agenda" element={<AgendaBancas />} />              
+              <Route path="/avaliacao" element={<AvaliacaoBanca usuario={usuario} />} />
               <Route path="/salas" element={<Salas />} />
               <Route path="/periodos" element={<Periodos />} />
               <Route path="/professores" element={<Professores />} />

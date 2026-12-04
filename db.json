@@ -159,7 +159,7 @@
       "titulo": "Sistema Web para Gestao de Bancas Academicas",
       "resumo": "Desenvolvimento de uma aplicacao web para controle de entregas e agendamento de defesas de TCC.",
       "palavrasChave": "React, TypeScript, TCC, Gestao",
-      "status": "AGENDADO",
+      "status": "APROVADO",
       "criadoEm": "2026-10-15T10:00:00"
     },
     {
@@ -239,8 +239,10 @@
       "dataHoraInicio": "2026-12-05T14:00:00",
       "duracaoMinutos": 60,
       "modalidade": "PRESENCIAL",
-      "status": "CONFIRMADA",
-      "criadoEm": "2026-11-20T10:00:00"
+      "status": "REALIZADA",
+      "criadoEm": "2026-11-20T10:00:00",
+      "notaFinal": 9.5,
+      "resultado": "APROVADO"
     },
     {
       "id": 2,
@@ -344,7 +346,35 @@
       "id": 11
     }
   ],
-  "avaliacoes": [],
+  "avaliacoes": [
+    {
+      "bancaId": 1,
+      "membroBancaId": 1,
+      "nota": 10,
+      "parecer": "Muito boa",
+      "exigeCorrecoes": false,
+      "avaliadoEm": "2026-12-04T00:33:30",
+      "id": 1
+    },
+    {
+      "bancaId": 1,
+      "membroBancaId": 2,
+      "nota": 9,
+      "parecer": "tudooo",
+      "exigeCorrecoes": false,
+      "avaliadoEm": "2026-12-04T00:34:09",
+      "id": 2
+    },
+    {
+      "bancaId": 1,
+      "membroBancaId": 3,
+      "nota": 9.5,
+      "parecer": "boa",
+      "exigeCorrecoes": false,
+      "avaliadoEm": "2026-12-04T00:35:06",
+      "id": 3
+    }
+  ],
   "atas": [],
   "notificacoes": []
 }
