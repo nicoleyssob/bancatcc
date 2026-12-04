@@ -250,7 +250,7 @@
       "duracaoMinutos": 60,
       "modalidade": "REMOTA",
       "linkRemoto": "https://meet.google.com/abc-defg-hij",
-      "status": "SOLICITADA",
+      "status": "CONFIRMADA",
       "criadoEm": "2026-11-22T09:30:00"
     },
     {
@@ -259,7 +259,7 @@
       "dataHoraInicio": "2026-12-05T16:30:00",
       "duracaoMinutos": 60,
       "modalidade": "PRESENCIAL",
-      "status": "SOLICITADA",
+      "status": "CANCELADA",
       "criadoEm": "2026-12-03T18:31:03",
       "salaId": 1,
       "id": 3
