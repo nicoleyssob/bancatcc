@@ -79,3 +79,5 @@ Todos os acessos abaixo usam a senha `123`:
 - **RF12:** Agenda de bancas do coordenador com filtro por status, confirmação, reagendamento e cancelamento.
 - **RF13:** Registro de nota (0 a 10), parecer e indicação de correções pelos membros da banca.
 - **RF14:** Cálculo automático da média dos titulares e definição do resultado (`APROVADO`, `APROVADO_COM_RESSALVAS` ou `REPROVADO`).
+- **RF15:** Cadastro de disponibilidade dos professores e filtro de horários livres em comum na solicitação de banca.
+- **RF16:** Geração de ata imprimível da banca com membros, notas, pareceres, resultado e assinaturas.
