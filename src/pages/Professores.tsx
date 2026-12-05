@@ -190,6 +190,16 @@ export default function Professores() {
     if (!siape.trim()) {
       setErroSiape('Informe o código SIAPE ou registro.');
       valido = false;
+    } else {
+      const siapeDuplicado = professores.some(
+        (p) =>
+          p.siape.trim().toLowerCase() === siape.trim().toLowerCase() &&
+          p.id !== editandoId
+      );
+      if (siapeDuplicado) {
+        setErroSiape('Já existe um professor cadastrado com este SIAPE/registro.');
+        valido = false;
+      }
     }
 
     if (!titulacao) {
@@ -214,10 +224,12 @@ export default function Professores() {
       setErro('');
       setSucesso('');
 
+      const emailNormalizado = email.trim().toLowerCase();
+
       if (editandoId !== null && editandoUsuarioId !== null) {
         const dadosUsuario: Partial<Usuario> = {
           nome: nome.trim(),
-          email: email.trim(),
+          email: emailNormalizado,
         };
         if (senha.trim()) {
           dadosUsuario.senha = senha;
@@ -236,7 +248,7 @@ export default function Professores() {
       } else {
         const novoUsuario: NovoUsuario = {
           nome: nome.trim(),
-          email: email.trim(),
+          email: emailNormalizado,
           senha: senha.trim(),
           perfil: 'PROFESSOR',
           ativo: true,
@@ -244,16 +256,22 @@ export default function Professores() {
 
         const usuarioCriado = await usuarioService.criar(novoUsuario);
 
-        const novoProfessor: NovoProfessor = {
-          usuarioId: usuarioCriado.id,
-          siape: siape.trim(),
-          titulacao: titulacao as Titulacao,
-          areaAtuacao: areaAtuacao.trim(),
-          externo,
-          instituicaoOrigem: instituicaoOrigem.trim(),
-        };
+        try {
+          const novoProfessor: NovoProfessor = {
+            usuarioId: usuarioCriado.id,
+            siape: siape.trim(),
+            titulacao: titulacao as Titulacao,
+            areaAtuacao: areaAtuacao.trim(),
+            externo,
+            instituicaoOrigem: instituicaoOrigem.trim(),
+          };
 
-        await professorService.criar(novoProfessor);
+          await professorService.criar(novoProfessor);
+        } catch (erroProfessor) {
+          await usuarioService.excluir(usuarioCriado.id).catch(() => undefined);
+          throw erroProfessor;
+        }
+
         setSucesso('Professor cadastrado com sucesso.');
       }
 

@@ -27,6 +27,7 @@ const menusPorPerfil: Record<PerfilUsuario, MenuItem[]> = {
     { to: '/salas', label: 'Salas', icon: 'bi-door-open' },
     { to: '/periodos', label: 'Períodos letivos', icon: 'bi-calendar-range' },
     { to: '/professores', label: 'Professores', icon: 'bi-person-badge' },
+    { to: '/alunos', label: 'Alunos', icon: 'bi-mortarboard' },
   ],
 };
 
@@ -35,9 +36,23 @@ export default function Sidebar({ perfil }: SidebarProps) {
 
   return (
     <aside className="sidebar-banca d-flex flex-column p-3 text-white flex-shrink-0">
-      <div className="d-flex align-items-center gap-2 mb-4 px-2">
-        <i className="bi bi-mortarboard-fill fs-4" />
-        <span className="fs-5 fw-bold">BancaTCC</span>
+      <div className="d-flex align-items-center gap-2 mb-4 px-2 pt-1">
+        <div className="sidebar-logo-box">
+          <i className="bi bi-mortarboard-fill fs-5" />
+        </div>
+        <div className="lh-sm">
+          <div className="fs-5 fw-bold">BancaTCC</div>
+          <small className="text-white-50" style={{ fontSize: '0.72rem' }}>
+            Gestão de TCC
+          </small>
+        </div>
+      </div>
+
+      <div
+        className="text-uppercase text-white-50 fw-semibold px-2 mb-2"
+        style={{ fontSize: '0.7rem', letterSpacing: '0.06em' }}
+      >
+        Menu
       </div>
 
       <ul className="nav nav-pills flex-column gap-1 mb-auto">

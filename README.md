@@ -21,6 +21,7 @@ Projeto desenvolvido para a disciplina de Tecnologia e Construção de Software 
 - `src/services`: comunicação com a API do JSON Server usando `fetch`
 - `src/components`: componentes reutilizáveis de interface feitos com Bootstrap
 - `src/pages`: telas do sistema divididas por fluxo e perfil
+- `src/routes`: configuração centralizada das rotas da aplicação (`AppRoutes.tsx`)
 
 ## Como rodar o projeto
 
@@ -50,26 +51,20 @@ Para conferir o TypeScript e gerar o build:
 npm run build
 ```
 
-## Usuários de teste
+## Usuário inicial
 
-Todos os acessos abaixo usam a senha `123`:
+O banco de dados (`db.json`) inicia em branco, contendo apenas o único coordenador cadastrado no sistema. Alunos e professores podem se cadastrar pela própria tela de login ou pelo painel do coordenador.
 
 | Perfil | Nome | E-mail | Senha |
 | :--- | :--- | :--- | :--- |
-| Aluno | Nicole Gomes | `nicolegomes@puc.com.br` | `123` |
-| Aluno | Joao Marcello | `joaomarcello@puc.com.br` | `123` |
-| Professor | Carlos Lima | `carloslima@puc.com.br` | `123` |
-| Professor | Marina Souza | `marinasouza@puc.com.br` | `123` |
-| Professor | Roberto Alves | `robertoalves@puc.com.br` | `123` |
-| Professor (Externo) | Fernanda Mendes | `fernandamendes@puc.com.br` | `123` |
 | Coordenador | Helena Costa | `helenacosta@puc.com.br` | `123` |
 
 ## Requisitos implementados
 
-- **RF01:** Login com validação de e-mail e senha e redirecionamento por perfil (`ALUNO`, `PROFESSOR` e `COORDENADOR`).
+- **RF01:** Login com validação de e-mail e senha, autocadastro para `ALUNO` e `PROFESSOR`, regra de coordenador único e redirecionamento por perfil (`ALUNO`, `PROFESSOR` e `COORDENADOR`).
 - **RF02:** Cadastro, edição e exclusão de salas.
 - **RF03:** Cadastro, edição e exclusão de períodos letivos com datas de agendamento e prazos.
-- **RF04:** Cadastro, edição e exclusão de professores internos e externos.
+- **RF04:** Cadastro, edição e exclusão de professores (internos e externos) e alunos pelo coordenador.
 - **RF05:** Painel do aluno com cadastro e edição dos dados do TCC.
 - **RF06 e RF07:** Envio de arquivo PDF com validação de tipo (`application/pdf`) e tamanho máximo de 20 MB.
 - **RF08:** Histórico de versões de PDFs enviados.

@@ -22,7 +22,14 @@ export default function Table<T extends { id: number | string }>({
   rowClassName,
 }: TableProps<T>) {
   if (data.length === 0) {
-    return <p className="text-muted mb-0">{emptyMessage}</p>;
+    return (
+      <div className="text-center py-5">
+        <div className="empty-state-icon mb-3">
+          <i className="bi bi-inbox" />
+        </div>
+        <p className="text-muted mb-0">{emptyMessage}</p>
+      </div>
+    );
   }
 
   return (

@@ -486,6 +486,67 @@ export default function AgendaBancas() {
         </Alert>
       )}
 
+      <div className="row g-3 mb-4">
+        <div className="col-6 col-md-3">
+          <div className="card border h-100">
+            <div className="card-body d-flex align-items-center gap-3 py-3">
+              <div className="resumo-card-icon">
+                <i className="bi bi-calendar-event" />
+              </div>
+              <div>
+                <div className="small text-muted">Total</div>
+                <div className="fs-4 fw-bold lh-1">{bancas.length}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="col-6 col-md-3">
+          <div className="card border h-100">
+            <div className="card-body d-flex align-items-center gap-3 py-3">
+              <div className="resumo-card-icon">
+                <i className="bi bi-hourglass-split" />
+              </div>
+              <div>
+                <div className="small text-muted">Solicitadas</div>
+                <div className="fs-4 fw-bold lh-1">
+                  {bancas.filter((b) => b.status === 'SOLICITADA').length}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="col-6 col-md-3">
+          <div className="card border h-100">
+            <div className="card-body d-flex align-items-center gap-3 py-3">
+              <div className="resumo-card-icon">
+                <i className="bi bi-check-circle" />
+              </div>
+              <div>
+                <div className="small text-muted">Confirmadas</div>
+                <div className="fs-4 fw-bold lh-1">
+                  {bancas.filter((b) => b.status === 'CONFIRMADA').length}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="col-6 col-md-3">
+          <div className="card border h-100">
+            <div className="card-body d-flex align-items-center gap-3 py-3">
+              <div className="resumo-card-icon">
+                <i className="bi bi-award" />
+              </div>
+              <div>
+                <div className="small text-muted">Realizadas</div>
+                <div className="fs-4 fw-bold lh-1">
+                  {bancas.filter((b) => b.status === 'REALIZADA').length}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <Card>
         {carregando ? (
           <div className="text-center py-5">

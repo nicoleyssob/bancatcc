@@ -339,14 +339,21 @@ export default function PainelAluno({ usuario }: PainelAlunoProps) {
           Nenhum registro de aluno encontrado para o usuário logado.
         </Alert>
       ) : tccs.length === 0 ? (
-        <Card title="Nenhum TCC cadastrado">
-          <p className="text-muted">
-            Você ainda não cadastrou o seu trabalho de conclusão de curso. Clique no botão
-            abaixo para informar o título, resumo e orientador.
-          </p>
-          <Button variant="primary" onClick={abrirModalNovo}>
-            Cadastrar meu TCC
-          </Button>
+        <Card>
+          <div className="text-center py-4">
+            <div className="empty-state-icon mb-3">
+              <i className="bi bi-journal-text" />
+            </div>
+            <h5 className="fw-semibold mb-2">Nenhum TCC cadastrado</h5>
+            <p className="text-muted small mx-auto mb-3" style={{ maxWidth: 420 }}>
+              Você ainda não cadastrou o seu trabalho de conclusão de curso. Informe o
+              título, resumo e orientador para iniciar o acompanhamento.
+            </p>
+            <Button variant="primary" onClick={abrirModalNovo}>
+              <i className="bi bi-plus-lg me-1" />
+              Cadastrar meu TCC
+            </Button>
+          </div>
         </Card>
       ) : (
         <div className="d-flex flex-column gap-4">
@@ -360,6 +367,21 @@ export default function PainelAluno({ usuario }: PainelAlunoProps) {
               (b) => b.tccId === tcc.id && b.status !== 'CANCELADA'
             );
 
+            const pdfAprovado =
+              tcc.status !== 'EM_ANDAMENTO' ||
+              arquivosDoTcc.some(
+                (a) => a.tipo === 'PRE_BANCA' && a.status === 'APROVADO_ORIENTADOR'
+              );
+            const bancaAgendada = Boolean(bancaDoTcc);
+            const defesaConcluida = bancaDoTcc?.status === 'REALIZADA';
+
+            const etapas = [
+              { label: 'TCC cadastrado', concluida: true },
+              { label: 'PDF aprovado', concluida: pdfAprovado },
+              { label: 'Banca agendada', concluida: bancaAgendada },
+              { label: 'Defesa concluída', concluida: defesaConcluida },
+            ];
+
             return (
               <Card
                 key={tcc.id}
@@ -371,6 +393,28 @@ export default function PainelAluno({ usuario }: PainelAlunoProps) {
                   </Badge>
                 }
               >
+                <div className="row g-2 mb-4 pb-3 border-bottom">
+                  {etapas.map((etapa, idx) => (
+                    <div className="col-6 col-md-3" key={etapa.label}>
+                      <div
+                        className={`d-flex align-items-center gap-2 small px-2 py-2 rounded border ${
+                          etapa.concluida ? 'bg-light fw-medium' : 'text-muted'
+                        }`}
+                      >
+                        <i
+                          className={`bi ${
+                            etapa.concluida
+                              ? 'bi-check-circle-fill text-primary'
+                              : 'bi-circle'
+                          }`}
+                        />
+                        <span>
+                          {idx + 1}. {etapa.label}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
                 <div className="row g-3 mb-3">
                   <div className="col-md-6">
                     <div className="small text-muted">Orientador</div>

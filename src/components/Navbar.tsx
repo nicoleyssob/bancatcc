@@ -21,10 +21,13 @@ export default function Navbar({
   const inicial = usuario.nome.charAt(0).toUpperCase();
 
   return (
-    <nav className="navbar bg-white border-bottom px-4 py-2">
+    <nav className="navbar border-bottom px-4 py-3">
       <div className="d-flex align-items-center gap-2">
-        <span className="text-muted small">Período letivo</span>
-        <span className="badge text-bg-light border text-dark">{periodoAtual}</span>
+        <i className="bi bi-calendar3 text-primary" />
+        <span className="text-muted small">Período letivo:</span>
+        <span className="badge text-bg-light border text-dark fw-medium px-2 py-1">
+          {periodoAtual}
+        </span>
       </div>
 
       <div className="d-flex align-items-center gap-3">
